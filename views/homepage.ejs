@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include("./partials/head") %>
+    <title>Homepage</title>
+</head>
+
+<body>
+  <%- include("./partials/navBar") %>
+    <div class="container mt-3" >
+      <% if (locals.blogs.length>0 && locals.user) { %>
+        <div class="text-center row row-cols-4">
+          <% blogs.forEach(blog=> { %>
+          <div class="col">
+            <div class="card" style="width: 18rem">
+            <img src=<%=blog.coverUrl %> class="card-img-top" alt="Cover Image URL" width="286px" height="214px"/>
+            <div class="card-body">
+              <h5 class="card-title"><%= blog.title %></h5>
+              <a href="/blog/<%= blog._id %>" class="btn btn-primary">View</a>
+            </div>
+          </div>
+          </div>
+          <% }) %>
+        </div>
+            <% } else {%>
+              <div class="container" >
+                <h1>No blogs to display</h1>
+              </div>
+              <% } %>
+    </div>
+    <%- include("./partials/script") %>
+</body>
+
+</html>
